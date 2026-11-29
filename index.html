@@ -1115,6 +1115,8 @@
                 if (modal.style.display === 'flex') {
                     modal.style.display = 'none';
                 }
+                // 关键：Esc 关闭时必须解锁页面滚动
+                document.body.classList.remove('modal-open');
             }
         });
 
