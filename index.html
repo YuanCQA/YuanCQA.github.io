@@ -38,11 +38,26 @@
 
         html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
+        html { background-color: #eef1e8; }
+
         body {
             font-family: 'Arial', sans-serif;
             line-height: 1.75;
             color: var(--ink);
-            background-color: #eef1e8;
+            background: transparent;
+            padding: clamp(14px, 2.4vw, 34px);
+            max-width: var(--maxw);
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+
+        /* 固定背景层：用 position: fixed 的伪元素铺满视口，手机端也不会丢图 */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
             background-image:
                 radial-gradient(1200px 600px at 12% -10%, rgba(143, 214, 148, 0.32), transparent 60%),
                 radial-gradient(900px 500px at 100% 0%, rgba(63, 157, 90, 0.2), transparent 55%),
@@ -50,12 +65,7 @@
                 url('https://htmlhoster.com/p/VXWN6SMQ/BQACAgUAAyEGAASHRsPbAAKDAAFonqPZDru7WfKhzF_lJlMT1DXZUAAC5BcAApTA-VSqd7SsxcNekTYE.png');
             background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
             background-size: auto, auto, auto, cover;
-            background-attachment: fixed, fixed, fixed, fixed;
             background-position: center top, right top, center center, center center;
-            padding: clamp(14px, 2.4vw, 34px);
-            max-width: var(--maxw);
-            margin: 0 auto;
-            min-height: 100vh;
         }
 
         html[lang="zh-CN"] body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Source Han Sans SC", sans-serif; font-weight: 400; letter-spacing: 0.02em; }
@@ -706,7 +716,6 @@
 
         @media (max-width: 1180px) {
             body {
-                background-attachment: fixed, fixed, fixed, fixed;
                 --veil-a: rgba(247, 245, 238, 0.12);
                 --veil-b: rgba(236, 240, 230, 0.20);
             }
@@ -762,12 +771,12 @@
 
         html[data-theme="light"] { color-scheme: light; }
 
-        html[data-theme="dark"] body {
-            background-color: #150e22;
+        html[data-theme="dark"] { background-color: #150e22; }
+
+        html[data-theme="dark"] body::before {
             background-image: url('https://htmlhoster.com/p/97D38WND/side2.png');
             background-repeat: no-repeat;
             background-size: cover;
-            background-attachment: fixed;
             background-position: center center;
         }
 
