@@ -52,7 +52,6 @@
             min-height: 100vh;
         }
 
-        /* 固定背景层：用 position: fixed 的伪元素铺满视口，手机端也不会丢图 */
         body::before {
             content: "";
             position: fixed;
@@ -85,7 +84,6 @@
 
         a { color: var(--green-600); text-decoration: none; }
 
-        /* 标题区：没有底板，直接落在页面背景上，撑满首屏 */
         .hero {
             position: relative;
             display: flex;
@@ -95,7 +93,6 @@
             padding: clamp(20px, 3vw, 40px) clamp(18px, 3.4vw, 46px) clamp(52px, 7vh, 84px);
         }
 
-        /* 顶部菜单栏：常驻吸顶，左 logo + 链接，右语言与主题 */
         .topbar {
             position: sticky;
             top: 10px;
@@ -116,7 +113,6 @@
                         box-shadow .38s ease, backdrop-filter .38s ease, color .38s ease;
         }
 
-        /* 滑到内容区时才出现的白色毛玻璃底 */
         .topbar.is-solid {
             background: rgba(255, 255, 255, 0.78);
             border-color: rgba(18, 48, 29, 0.10);
@@ -182,7 +178,6 @@
         .topbar.is-solid .theme-toggle { border-color: rgba(18, 48, 29, 0.2); background: rgba(18, 48, 29, 0.05); }
         .topbar.is-solid .theme-toggle .tt-icon { color: #12301d; }
 
-        /* 黑夜模式下的吸顶栏：深色毛玻璃 */
         html[data-theme="dark"] .topbar.is-solid {
             background: rgba(21, 14, 34, 0.80);
             border-color: rgba(255, 255, 255, 0.14);
@@ -209,7 +204,6 @@
         html[data-theme="dark"] .topbar.is-solid .theme-toggle .tt-sun { color: rgba(255, 255, 255, 0.9); }
         html[data-theme="dark"] .topbar.is-solid .theme-toggle .tt-moon { color: #12301d; }
 
-        /* 透明状态下的按钮跟着页面底色走 */
         .topbar .language-btn {
             background: rgba(18, 48, 29, 0.06);
             border-color: rgba(18, 48, 29, 0.16);
@@ -261,7 +255,6 @@
             margin-top: clamp(34px, 4.6vw, 60px);
         }
 
-        /* 首屏元素依次浮现 */
         @keyframes riseIn {
             from { opacity: 0; transform: translateY(20px); }
             to   { opacity: 1; transform: translateY(0); }
@@ -271,7 +264,6 @@
         .hero-sub { animation: riseIn .85s cubic-bezier(.22, .61, .36, 1) .2s both; }
         .hero-actions { animation: riseIn .85s cubic-bezier(.22, .61, .36, 1) .34s both; }
 
-        /* 底部下滑提示箭头 */
         @keyframes hintIn {
             from { opacity: 0; transform: translate(-50%, 14px); }
             to   { opacity: 1; transform: translate(-50%, 0); }
@@ -320,7 +312,6 @@
             border-color: rgba(255, 255, 255, 0.44);
         }
 
-        /* 滚动到视口时卡片浮现（JS 加上 reveal-ready 才生效） */
         html.reveal-ready .content > .card,
         html.reveal-ready aside.card {
             opacity: 0;
@@ -555,7 +546,6 @@
         .dl-card a:hover::after { transform: translateY(3px); }
         .dl-card a:hover { color: var(--green-700); }
 
-        /* 系统要求 */
         .sysreq {
             margin-top: clamp(18px, 2.4vw, 26px);
             padding-top: clamp(14px, 1.8vw, 20px);
@@ -943,7 +933,6 @@
         }
         html[data-theme="dark"] .theme-toggle .tt-knob { transform: translateX(32px); }
 
-        /* 图标颜色跟着滑块走：滑块压住哪个，哪个就用深色 */
         .theme-toggle .tt-sun { color: #12301d; opacity: 1; }
         .theme-toggle .tt-moon { color: rgba(255, 255, 255, 0.9); opacity: 0.95; }
         html[data-theme="dark"] .theme-toggle .tt-sun { color: rgba(255, 255, 255, 0.9); opacity: 0.95; }
@@ -981,7 +970,6 @@
             animation: clickCore 0.5s ease-out forwards;
         }
 
-        /* 黑夜模式下点击特效换成紫色 */
         html[data-theme="dark"] .click-fx {
             border-color: rgba(165, 123, 240, 0.95);
             box-shadow: 0 0 18px rgba(165, 123, 240, 0.78), inset 0 0 10px rgba(205, 170, 255, 0.5);
@@ -1102,12 +1090,12 @@
                 <span class="eyebrow" data-i18n="welcome_home">欢迎访问</span>
 
                 <div class="prose">
-                    <p data-i18n="welcome_text0">这是一个支持多语言的静态网页模板，可以在GitHub Pages上运行。</p>
-                    <p data-i18n="welcome_text1">这是一个支持多语言的静态网页模板，可以在GitHub Pages上运行。</p>
+                    <p data-i18n="welcome_text0">text</p>
+                    <p data-i18n="welcome_text1">text</p>
                 </div>
 
                 <div class="prose">
-                    <p data-i18n="welcome_text2">你可以替换这些图片为你自己的内容。图片可以来自网络URL，也可以放在你的仓库中。</p>
+                    <p data-i18n="welcome_text2">text</p>
                 </div>
 
                 <div class="hero-image">
@@ -1471,7 +1459,6 @@
                 if (modal.style.display === 'flex') {
                     modal.style.display = 'none';
                 }
-                // 关键：Esc 关闭时必须解锁页面滚动
                 document.body.classList.remove('modal-open');
             }
         });
@@ -1624,7 +1611,6 @@
         return Math.max(window.innerWidth, 320);
     }
 
-    /* 双层滑动：旧图滑出、新图同时从另一侧滑入，中间不留黑场 */
     function step(d) {
         if (index < 0 || !galleryImgs.length || animating) return;
         animating = true;
@@ -1688,7 +1674,6 @@
     if (prevBtn) prevBtn.onclick = function (e) { e.stopPropagation(); step(-1); };
     if (nextBtn) nextBtn.onclick = function (e) { e.stopPropagation(); step(1); };
 
-    /* 手指/鼠标拖动：跟手平移，松手超过阈值继续翻页，否则回弹 */
     var drag = null;
 
     function snapBack() {
@@ -1710,7 +1695,6 @@
 
     function onPointerDown(e) {
         if (index < 0) return;
-        /* 正在切换动画时也不再忽略：先停下动画，改为拖动 */
         if (animating) stopAnimForDrag();
 
         drag = { x: e.clientX, y: e.clientY, moved: false, id: e.pointerId };
