@@ -749,6 +749,15 @@
             .topbar-tools { width: 100%; order: 9; justify-content: flex-start; flex-wrap: wrap; }
             .topbar.is-solid .topbar-tools { display: none; }
             .topbar.is-solid .topbar-logo { display: none; }
+            /* 移动端收起态用更轻的模糊，减少切换瞬间的重绘开销 */
+            .topbar.is-solid {
+                -webkit-backdrop-filter: blur(10px) saturate(150%);
+                backdrop-filter: blur(10px) saturate(150%);
+            }
+            /* 移动端不逐帧过渡 backdrop-filter（很贵，容易卡顿） */
+            .topbar {
+                transition: background-color .22s ease, border-color .22s ease, color .22s ease;
+            }
             .hero-main { padding-top: 26px; }
         }
 
@@ -1761,13 +1770,9 @@
     var hero = document.querySelector('.hero');
     if (!bar || !hero) return;
 
-    var trigger = 0;
-
-    function measure() {
-        trigger = hero.offsetTop + hero.offsetHeight - 80;
-    }
-
     var links = bar.querySelector('.topbar-links');
+    var trigger = 0;
+    var collapseDelta = 0;
 
     function isMobile() {
         return window.innerWidth <= 1180;
@@ -1785,9 +1790,41 @@
         }
     }
 
+    function measureCollapse() {
+        var wasSolid = bar.classList.contains('is-solid');
+        var prevTransition = bar.style.transition;
+
+        bar.style.transition = 'none';
+        bar.classList.remove('is-solid');
+        var expanded = bar.offsetHeight;
+        bar.classList.add('is-solid');
+        var collapsed = bar.offsetHeight;
+
+        if (!wasSolid) bar.classList.remove('is-solid');
+        bar.style.transition = prevTransition;
+
+        collapseDelta = Math.max(0, expanded - collapsed);
+        bar.style.marginBottom = wasSolid ? collapseDelta + 'px' : '';
+    }
+
+    function measure() {
+        if (isMobile()) {
+            trigger = 0;
+            measureCollapse();
+        } else {
+            trigger = hero.offsetTop + hero.offsetHeight - 80;
+            collapseDelta = 0;
+            bar.style.marginBottom = '';
+        }
+    }
+
     function update() {
-        bar.classList.toggle('is-solid', window.scrollY > trigger);
-        centerLinks();
+        var solid = window.scrollY > trigger;
+        if (solid !== bar.classList.contains('is-solid')) {
+            bar.classList.toggle('is-solid', solid);
+            if (isMobile()) bar.style.marginBottom = solid ? collapseDelta + 'px' : '';
+            centerLinks();
+        }
     }
 
     measure();
@@ -1796,7 +1833,14 @@
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', function () { measure(); update(); });
     window.addEventListener('load', function () { measure(); update(); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { centerLinks(); });
+
+    function relayout() {
+        measure();
+        update();
+        centerLinks();
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+    window.addEventListener('orientationchange', function () { setTimeout(relayout, 250); });
 })();
 </script>
 <script>
