@@ -21,8 +21,7 @@
     <link href="https://fonts.font.im/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
 
-        :root {
-            --green-900: #0d2116;
+        :root {            --green-900: #0d2116;
             --green-800: #12301d;
             --green-700: #1c5233;
             --green-600: #2c7444;
@@ -1809,7 +1808,7 @@
 
     function measure() {
         if (isMobile()) {
-            trigger = 0;
+            trigger = 50;
             measureCollapse();
         } else {
             trigger = hero.offsetTop + hero.offsetHeight - 80;
@@ -1819,10 +1818,19 @@
     }
 
     function update() {
-        var solid = window.scrollY > trigger;
-        if (solid !== bar.classList.contains('is-solid')) {
-            bar.classList.toggle('is-solid', solid);
-            if (isMobile()) bar.style.marginBottom = solid ? collapseDelta + 'px' : '';
+        var y = window.scrollY;
+        var solid = bar.classList.contains('is-solid');
+        var next;
+
+        if (isMobile()) {
+            next = solid ? (y > 2) : (y >= 50);
+        } else {
+            next = y > trigger;
+        }
+
+        if (next !== solid) {
+            bar.classList.toggle('is-solid', next);
+            if (isMobile()) bar.style.marginBottom = next ? collapseDelta + 'px' : '';
             centerLinks();
         }
     }
@@ -1843,28 +1851,74 @@
     window.addEventListener('orientationchange', function () { setTimeout(relayout, 250); });
 })();
 </script>
+<noscript>
+<style>
+    .content > .card, aside.card { opacity: 1 !important; transform: none !important; }
+</style>
+</noscript>
 <script>
 (function () {
-    var cards = document.querySelectorAll('.content > .card, aside.card');
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.content > .card, aside.card'));
     if (!cards.length) return;
 
-    if (!('IntersectionObserver' in window)) return;
+    for (var i = 0; i < cards.length; i++) {
+        cards[i].style.transition = 'opacity .7s ease, transform .7s cubic-bezier(.22, .61, .36, 1)';
+        cards[i].style.opacity = '0';
+        cards[i].style.transform = 'translateY(26px)';
+    }
 
-    document.documentElement.classList.add('reveal-ready');
+    var pending = cards.slice();
+    var shown = 0;
+    var ticking = false;
+    var watchdog = null;
 
-    var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('in-view');
-                io.unobserve(entry.target);
+    function reveal(el) {
+        el.style.transitionDelay = (shown * 90) + 'ms';
+        shown++;
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+    }
+
+    function check() {
+        var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+        if (!vh) return;
+        var enter = vh * 0.85;
+        var left = [];
+        for (var j = 0; j < pending.length; j++) {
+            var el = pending[j];
+            var r = el.getBoundingClientRect();
+            if (r.top < enter || r.bottom < vh * 0.5) {
+                reveal(el);
+            } else {
+                left.push(el);
             }
-        });
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+        }
+        pending = left;
+        if (!pending.length) {
+            if (watchdog) clearInterval(watchdog);
+            window.removeEventListener('scroll', onScroll);
+            window.removeEventListener('resize', onScroll);
+        }
+    }
 
-    Array.prototype.forEach.call(cards, function (el, i) {
-        el.style.transitionDelay = (i * 90) + 'ms';
-        io.observe(el);
-    });
+    function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        if (window.requestAnimationFrame) {
+            window.requestAnimationFrame(function () { ticking = false; check(); });
+        } else {
+            setTimeout(function () { ticking = false; check(); }, 16);
+        }
+    }
+
+    check();
+
+    var watchdog = setInterval(function () { check(); }, 350);
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    window.addEventListener('load', function () { check(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { check(); });
 })();
 </script>
 </body>
