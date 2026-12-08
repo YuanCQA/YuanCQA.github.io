@@ -495,6 +495,34 @@
         }
         .footer-sep { margin: 0 8px; color: var(--ink-faint); }
 
+        .footer-link {
+            color: var(--green-700);
+            text-decoration: none;
+            border-bottom: 1px dashed currentColor;
+            padding: 2px 1px;
+            white-space: nowrap;
+            transition: color .2s ease, border-bottom-color .2s ease;
+        }
+        .footer-link:hover { color: var(--green-600); border-bottom-color: transparent; }
+        html[data-theme="dark"] .footer-link { color: var(--green-300); }
+        html[data-theme="dark"] .footer-link:hover { color: #b9f0be; }
+
+        @media (max-width: 560px) {
+            footer { line-height: 1.95; }
+            .footer-link { display: inline-block; padding: 6px 2px; }
+            .footer-sep { margin: 0 5px; }
+        }
+
+        /* 窄屏（手机竖屏与横屏）：版权 / 按钮 / logo 各占一行 */
+        @media (max-width: 560px) {
+            .footer-copy,
+            .footer-actions { display: block; }
+            .footer-actions { margin-top: 2px; }
+            .footer-actions > .footer-sep:first-child { display: none; }
+            .footer-link { padding: 8px 4px; }
+            .footer-logo { display: block; margin: 8px auto 0; }
+        }
+
         .prose { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
         .prose p { font-size: clamp(0.92rem, 1.05vw, 1rem); max-width: 64ch; }
 
@@ -1257,7 +1285,7 @@
     </main>
 
     <footer>
-        <p>&copy; <span id="year"></span> <span data-i18n="footer_text">保留所有权利</span><span class="footer-sep">·</span><span class="byline">Designed by YuanCQA</span><img class="footer-logo" id="footerLogo" alt="Yangtuan Games" src="https://htmlhoster.com/p/CHRC43SJ/yangtuan.png" data-light="https://htmlhoster.com/p/CHRC43SJ/yangtuan.png" data-dark="https://htmlhoster.com/p/VKH7MAD8/BSyangtuan.png"></p>
+        <p><span class="footer-copy">&copy; <span id="year"></span> <span data-i18n="footer_text">保留所有权利</span><span class="footer-sep">·</span><span class="byline">Designed by YuanCQA</span></span><span class="footer-actions"><span class="footer-sep">·</span><a class="footer-link" data-i18n="footer_qq" href="https://qm.qq.com/q/ITI62vxLUc" target="_blank" rel="noopener noreferrer">加入QQ群聊</a><span class="footer-sep">·</span><a class="footer-link" data-i18n="footer_mail" href="mailto:yuancqa@foxmail.com">联系开发者</a></span><img class="footer-logo" id="footerLogo" alt="Yangtuan Games" src="https://htmlhoster.com/p/CHRC43SJ/yangtuan.png" data-light="https://htmlhoster.com/p/CHRC43SJ/yangtuan.png" data-dark="https://htmlhoster.com/p/VKH7MAD8/BSyangtuan.png"></p>
     </footer>
 
     <div id="imageModal" class="modal">
@@ -1314,7 +1342,9 @@
                 'sidetext3': ' 设计了新的初始界面与新手引导界面',
                 'sidetext4': ' 优化部分操作音效',
                 'sidetext5': ' 大量问题的修复',
-                'footer_text': '飏湍游戏'
+                'footer_text': '飏湍游戏',
+                'footer_qq': '加入QQ群聊',
+                'footer_mail': '联系开发者'
             },
         'zh-TW': {
             'welcome_title': 'Yuan Line - 光凌世界',
@@ -1357,7 +1387,9 @@
             'sidetext3': ' 設計了新的初始介面與新手引導介面',
             'sidetext4': ' 優化部分操作音效',
             'sidetext5': ' 大量問題的修復',
-            'footer_text': '颺湍遊戲'
+            'footer_text': '颺湍遊戲',
+            'footer_qq': '加入QQ群聊',
+            'footer_mail': '聯絡開發者'
         },
         'en': {
             'welcome_title': 'Yuan Line - LightLings World',
@@ -1399,7 +1431,9 @@
             'sidetext3': ' New title screen and tutorial UI',
             'sidetext4': ' Improved some interaction sound effects',
             'sidetext5': ' Fixed a large number of issues',
-            'footer_text': 'Yangtuan Games'
+            'footer_text': 'Yangtuan Games',
+            'footer_qq': 'Join QQ Group',
+            'footer_mail': 'Contact Developer'
         },
         'ja': {
             'welcome_title': 'Yuan Line - 光凌世界',
@@ -1441,7 +1475,9 @@
             'sidetext3': ' 新しい初期画面とチュートリアル画面を追加',
             'sidetext4': ' 一部の操作効果音を最適化',
             'sidetext5': ' 多数の問題を修正',
-            'footer_text': '颺湍ゲームズ'
+            'footer_text': '颺湍ゲームズ',
+            'footer_qq': 'QQグループに参加',
+            'footer_mail': '開発者に連絡'
         }
         };
 
