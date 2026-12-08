@@ -796,17 +796,28 @@
             .topbar-links { gap: 2px 10px; }
             .topbar-links a { font-size: 0.8rem; letter-spacing: 0; padding: 6px 0; }
             .topbar-spacer { display: none; }
-            .topbar-tools { width: 100%; order: 9; justify-content: flex-start; flex-wrap: wrap; }
-            .topbar.is-solid .topbar-tools { display: none; }
-            .topbar.is-solid .topbar-logo { display: none; }
+            .topbar-tools {
+                width: 100%; order: 9; justify-content: flex-start; flex-wrap: wrap;
+                max-height: 96px; opacity: 1; overflow: hidden;
+                transition: max-height .24s ease, opacity .18s ease;
+            }
+            .topbar.is-solid .topbar-tools { max-height: 0; opacity: 0; pointer-events: none; }
+            .topbar-logo {
+                transition: opacity .18s ease;
+            }
+            .topbar.is-solid .topbar-logo { opacity: 0; pointer-events: none; }
+            /* 测量高度时临时关闭所有过渡，保证读到真实高度 */
+            .topbar.is-measuring,
+            .topbar.is-measuring * { transition: none !important; }
             /* 移动端收起态用更轻的模糊，减少切换瞬间的重绘开销 */
             .topbar.is-solid {
                 -webkit-backdrop-filter: blur(10px) saturate(150%);
                 backdrop-filter: blur(10px) saturate(150%);
             }
-            /* 移动端不逐帧过渡 backdrop-filter（很贵，容易卡顿） */
+            /* 移动端不逐帧过渡 backdrop-filter（很贵，容易卡顿），但要过渡阴影与高度补偿 */
             .topbar {
-                transition: background-color .22s ease, border-color .22s ease, color .22s ease;
+                transition: background-color .22s ease, border-color .22s ease, color .22s ease,
+                            box-shadow .24s ease, margin-bottom .24s ease;
             }
             .hero-main { padding-top: 26px; }
         }
@@ -1852,6 +1863,7 @@
         var wasSolid = bar.classList.contains('is-solid');
         var prevTransition = bar.style.transition;
 
+        bar.classList.add('is-measuring');
         bar.style.transition = 'none';
         bar.classList.remove('is-solid');
         var expanded = bar.offsetHeight;
@@ -1860,6 +1872,7 @@
 
         if (!wasSolid) bar.classList.remove('is-solid');
         bar.style.transition = prevTransition;
+        bar.classList.remove('is-measuring');
 
         collapseDelta = Math.max(0, expanded - collapsed);
         bar.style.marginBottom = wasSolid ? collapseDelta + 'px' : '';
