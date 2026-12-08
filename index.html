@@ -806,15 +806,12 @@
                 transition: opacity .18s ease;
             }
             .topbar.is-solid .topbar-logo { opacity: 0; pointer-events: none; }
-            /* 测量高度时临时关闭所有过渡，保证读到真实高度 */
             .topbar.is-measuring,
             .topbar.is-measuring * { transition: none !important; }
-            /* 移动端收起态用更轻的模糊，减少切换瞬间的重绘开销 */
             .topbar.is-solid {
                 -webkit-backdrop-filter: blur(10px) saturate(150%);
                 backdrop-filter: blur(10px) saturate(150%);
             }
-            /* 移动端不逐帧过渡 backdrop-filter（很贵，容易卡顿），但要过渡阴影与高度补偿 */
             .topbar {
                 transition: background-color .22s ease, border-color .22s ease, color .22s ease,
                             box-shadow .24s ease, margin-bottom .24s ease;
