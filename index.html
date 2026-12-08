@@ -69,7 +69,19 @@
 
         html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; color-scheme: light dark; }
 
-        html { background-color: #eef1e8; }
+        /* 背景铺在 html 上：html 的背景会画满整个画布，iOS 状态栏/工具栏那两条安全区也能盖住 */
+        html {
+            background-color: #eef1e8;
+            background-image:
+                radial-gradient(1200px 600px at 12% -10%, rgba(143, 214, 148, 0.32), transparent 60%),
+                radial-gradient(900px 500px at 100% 0%, rgba(63, 157, 90, 0.2), transparent 55%),
+                linear-gradient(180deg, var(--veil-a, rgba(247, 245, 238, 0.42)) 0%, var(--veil-b, rgba(236, 240, 230, 0.52)) 100%),
+                url('https://htmlhoster.com/p/VXWN6SMQ/BQACAgUAAyEGAASHRsPbAAKDAAFonqPZDru7WfKhzF_lJlMT1DXZUAAC5BcAApTA-VSqd7SsxcNekTYE.png');
+            background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+            background-size: auto, auto, auto, cover;
+            background-position: center top, right top, center center, center center;
+            background-attachment: fixed, fixed, fixed, fixed;
+        }
 
         body {
             font-family: 'Arial', sans-serif;
@@ -80,22 +92,6 @@
             max-width: var(--maxw);
             margin: 0 auto;
             min-height: 100vh;
-        }
-
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            pointer-events: none;
-            background-image:
-                radial-gradient(1200px 600px at 12% -10%, rgba(143, 214, 148, 0.32), transparent 60%),
-                radial-gradient(900px 500px at 100% 0%, rgba(63, 157, 90, 0.2), transparent 55%),
-                linear-gradient(180deg, var(--veil-a, rgba(247, 245, 238, 0.42)) 0%, var(--veil-b, rgba(236, 240, 230, 0.52)) 100%),
-                url('https://htmlhoster.com/p/VXWN6SMQ/BQACAgUAAyEGAASHRsPbAAKDAAFonqPZDru7WfKhzF_lJlMT1DXZUAAC5BcAApTA-VSqd7SsxcNekTYE.png');
-            background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
-            background-size: auto, auto, auto, cover;
-            background-position: center top, right top, center center, center center;
         }
 
         html[lang="zh-CN"] body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Source Han Sans SC", sans-serif; font-weight: 400; letter-spacing: 0.02em; }
@@ -791,7 +787,7 @@
         }
 
         @media (max-width: 1180px) {
-            body {
+            html, body {
                 --veil-a: rgba(247, 245, 238, 0.12);
                 --veil-b: rgba(236, 240, 230, 0.20);
             }
@@ -807,18 +803,23 @@
             .topbar-links { gap: 2px 10px; }
             .topbar-links a { font-size: 0.8rem; letter-spacing: 0; padding: 6px 0; }
             .topbar-spacer { display: none; }
-            /* 收起时把 logo 宽度夹到 0，而不是 display:none，避免瞬间弹掉 */
+            /* 收起时让 logo 脱出文档流淡出：位置不变地淡走，腾出的宽度立刻交给按钮行 */
             .topbar-logo {
-                max-width: 140px;
-                overflow: hidden;
-                visibility: visible;
-                transition: max-width .26s cubic-bezier(.4, 0, .2, 1), opacity .2s ease,
-                            visibility 0s linear 0s;
+                opacity: 1;
+                transition: opacity .2s ease, transform .26s cubic-bezier(.4, 0, .2, 1);
             }
             .topbar.is-solid .topbar-logo {
-                max-width: 0; opacity: 0; visibility: hidden;
-                transition: max-width .26s cubic-bezier(.4, 0, .2, 1), opacity .2s ease,
-                            visibility 0s linear .26s;
+                position: absolute;
+                left: 12px;
+                top: 50%;
+                opacity: 0;
+                transform: translateY(-50%) scale(.92);
+                pointer-events: none;
+            }
+            /* 收起态让按钮行占满宽度并居中：不依赖任何 JS 计算，字体换行也不会偏 */
+            .topbar.is-solid .topbar-links {
+                flex: 1 1 auto;
+                justify-content: center;
             }
             .topbar-tools {
                 width: 100%; order: 9; justify-content: flex-start; flex-wrap: wrap;
@@ -888,13 +889,13 @@
 
         html[data-theme="light"] { color-scheme: light; }
 
-        html[data-theme="dark"] { background-color: #150e22; }
-
-        html[data-theme="dark"] body::before {
+        html[data-theme="dark"] {
+            background-color: #150e22;
             background-image: url('https://htmlhoster.com/p/97D38WND/side2.png');
             background-repeat: no-repeat;
             background-size: cover;
             background-position: center center;
+            background-attachment: fixed;
         }
 
         html[data-theme="dark"] h2,
@@ -1872,16 +1873,26 @@
         return window.innerWidth <= 1180;
     }
 
-    function centerLinks() {
-        if (!links) return;
-        if (isMobile() && bar.classList.contains('is-solid')) {
-            var cs = getComputedStyle(bar);
-            var inner = bar.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-            var target = (inner - links.offsetWidth) / 2;
-            links.style.transform = 'translateX(' + Math.round(target - links.offsetLeft) + 'px)';
-        } else {
-            links.style.transform = '';
+    /* 切换收起/展开：先把位移补回去再放开，按钮行就会平滑滑到新位置（FLIP） */
+    function setSolid(next) {
+        var probe = links && links.firstElementChild;
+        if (!probe || !isMobile()) {
+            bar.classList.toggle('is-solid', next);
+            return;
         }
+        var before = probe.getBoundingClientRect().left;
+        bar.classList.toggle('is-solid', next);
+        var after = probe.getBoundingClientRect().left;
+        var dx = Math.round(before - after);
+        if (!dx) {
+            links.style.transform = '';
+            return;
+        }
+        links.style.transition = 'none';
+        links.style.transform = 'translateX(' + dx + 'px)';
+        void links.offsetWidth;          /* 先提交“瞬间归位”，下一帧才有个起点 */
+        links.style.transition = '';
+        links.style.transform = '';
     }
 
     function measureCollapse() {
@@ -1894,7 +1905,14 @@
         var expanded = bar.offsetHeight;
         /* 收起态要把这段差值加在原有 margin 上，不能直接顶替，否则内容会跳 14px */
         baseMargin = parseFloat(getComputedStyle(bar).marginBottom) || 0;
-        var toolsH = tools ? tools.offsetHeight : 0;
+        var toolsH = 0;
+        if (tools) {
+            /* 量之前先解除 max-height 夹取，否则量到的是被裁掉的高度，越量越小 */
+            var prevMax = tools.style.maxHeight;
+            tools.style.maxHeight = 'none';
+            toolsH = tools.offsetHeight;
+            tools.style.maxHeight = prevMax;
+        }
         if (toolsH) bar.style.setProperty('--tools-h', toolsH + 'px');
 
         bar.classList.add('is-solid');
@@ -1930,9 +1948,10 @@
         }
 
         if (next !== solid) {
-            bar.classList.toggle('is-solid', next);
+            /* 切换前用当前布局现量一次：字体或语言变化会让行高变，旧差值会差几十像素 */
+            if (isMobile()) measureCollapse();
+            setSolid(next);
             if (isMobile()) bar.style.marginBottom = next ? (baseMargin + collapseDelta) + 'px' : '';
-            centerLinks();
         }
     }
 
@@ -1958,11 +1977,27 @@
     function relayout() {
         measure();
         update();
-        centerLinks();
     }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
     window.addEventListener('orientationchange', function () { setTimeout(relayout, 250); });
     window.addEventListener('yuanline:relayout', function () { setTimeout(relayout, 60); });
+
+    /* 字体加载或切换语言会让按钮换行，盯一眼尺寸再补测一次，避免按钮被裁或居中偏掉 */
+    if (window.ResizeObserver) {
+        var roBusy = false;
+        var ro = new ResizeObserver(function () {
+            if (roBusy) return;
+            roBusy = true;
+            requestAnimationFrame(function () {
+                measure();
+                roBusy = false;
+            });
+        });
+        if (links) ro.observe(links);
+        if (tools) {
+            Array.prototype.forEach.call(tools.children, function (el) { ro.observe(el); });
+        }
+    }
 })();
 </script>
 <noscript>
