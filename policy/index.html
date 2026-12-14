@@ -1594,7 +1594,12 @@
             return 'en';
         }
 
-        changeLanguage(detectLanguage());
+        (function () {
+            var savedLanguage = null;
+            try { savedLanguage = localStorage.getItem('preferredLanguage'); } catch (e) {}
+            var allowedLanguages = ['zh-CN', 'zh-TW', 'en', 'ja'];
+            changeLanguage(allowedLanguages.indexOf(savedLanguage) !== -1 ? savedLanguage : detectLanguage());
+        })();
 
         document.querySelectorAll('.language-btn').forEach(btn => {
             btn.addEventListener('click', () => {
