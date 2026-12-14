@@ -506,7 +506,7 @@
         }
         .footer-link:hover { color: var(--green-600); border-bottom-color: transparent; }
         html[data-theme="dark"] .footer-link { color: var(--green-300); }
-        html[data-theme="dark"] .footer-link:hover { color: #b9f0be; }
+        html[data-theme="dark"] .footer-link:hover { color: #e6dcff; }
 
         @media (max-width: 560px) {
             footer { line-height: 1.95; }
@@ -905,12 +905,12 @@
             background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.07));
         }
         html[data-theme="dark"] .dl-card:hover {
-            border-color: rgba(143, 214, 148, 0.45);
+            border-color: rgba(205, 170, 255, 0.5);
             box-shadow: 0 16px 34px rgba(0, 0, 0, 0.4);
         }
         html[data-theme="dark"] .dl-label { color: #e3ece5; }
         html[data-theme="dark"] .dl-card a { color: var(--green-300); }
-        html[data-theme="dark"] .dl-card a:hover { color: #b9f0be; }
+        html[data-theme="dark"] .dl-card a:hover { color: #e6dcff; }
 
         html[data-theme="dark"] .gallery img {
             background: rgba(255, 255, 255, 0.05);
@@ -926,7 +926,9 @@
         html[data-theme="dark"] .hero h1 { color: #e8efe9; }
         html[data-theme="dark"] .hero-eyebrow { color: var(--green-300); }
         html[data-theme="dark"] .btn-primary { background: var(--green-600); color: #fff; box-shadow: 0 12px 28px rgba(125, 85, 199, 0.42); }
+        html[data-theme="dark"] .btn-primary:hover { box-shadow: 0 18px 36px rgba(125, 85, 199, 0.52); }
         html[data-theme="dark"] .btn-ghost { border-color: rgba(255, 255, 255, 0.38); color: #e8efe9; }
+        html[data-theme="dark"] .btn-ghost:hover { background: rgba(255, 255, 255, 0.10); }
         html[data-theme="dark"] .topbar:not(.is-solid) .topbar-links a { color: rgba(255, 255, 255, 0.86); }
         html[data-theme="dark"] .topbar:not(.is-solid) .language-btn {
             background: rgba(255, 255, 255, 0.08);
@@ -1283,7 +1285,7 @@
     </main>
 
     <footer>
-        <p><span class="footer-copy">&copy; <span id="year"></span> <span data-i18n="footer_text">保留所有权利</span><span class="footer-sep">·</span><span class="byline">Designed by YuanCQA</span></span><span class="footer-actions"><span class="footer-sep">·</span><a class="footer-link" data-i18n="footer_qq" href="https://qm.qq.com/q/ITI62vxLUc" target="_blank" rel="noopener noreferrer">加入QQ群聊</a><span class="footer-sep">·</span><a class="footer-link" data-i18n="footer_mail" href="mailto:yuancqa@foxmail.com">联系开发者</a></span><img class="footer-logo" id="footerLogo" alt="Yangtuan Games" src="https://htmlhoster.com/p/CHRC43SJ/yangtuan.png" data-light="https://htmlhoster.com/p/CHRC43SJ/yangtuan.png" data-dark="https://htmlhoster.com/p/VKH7MAD8/BSyangtuan.png"></p>
+        <p><span class="footer-copy">&copy; <span id="year"></span> <span data-i18n="footer_text">保留所有权利</span><span class="footer-sep">·</span><span class="byline">Designed by YuanCQA</span></span><span class="footer-actions"><span class="footer-sep">·</span><a class="footer-link" data-i18n="footer_qq" href="https://qm.qq.com/q/ITI62vxLUc" target="_blank" rel="noopener noreferrer">加入QQ群聊</a><span class="footer-sep">·</span><a class="footer-link" data-i18n="footer_mail" href="mailto:yuancqa@foxmail.com">联系开发者</a><span class="footer-sep">·</span><a class="footer-link" data-i18n="footer_privacy" href="/policy/">隐私政策</a></span><img class="footer-logo" id="footerLogo" alt="Yangtuan Games" src="https://htmlhoster.com/p/CHRC43SJ/yangtuan.png" data-light="https://htmlhoster.com/p/CHRC43SJ/yangtuan.png" data-dark="https://htmlhoster.com/p/VKH7MAD8/BSyangtuan.png"></p>
     </footer>
 
     <div id="imageModal" class="modal">
@@ -1342,7 +1344,8 @@
                 'sidetext5': ' 大量问题的修复',
                 'footer_text': '飏湍游戏',
                 'footer_qq': '加入QQ群聊',
-                'footer_mail': '联系开发者'
+                'footer_mail': '联系开发者',
+                'footer_privacy': '隐私政策'
             },
         'zh-TW': {
             'welcome_title': 'Yuan Line - 光凌世界',
@@ -1387,7 +1390,8 @@
             'sidetext5': ' 大量問題的修復',
             'footer_text': '颺湍遊戲',
             'footer_qq': '加入QQ群聊',
-            'footer_mail': '聯絡開發者'
+            'footer_mail': '聯絡開發者',
+                'footer_privacy': '隱私權政策'
         },
         'en': {
             'welcome_title': 'Yuan Line - LightLings World',
@@ -1431,7 +1435,8 @@
             'sidetext5': ' Fixed a large number of issues',
             'footer_text': 'Yangtuan Games',
             'footer_qq': 'Join QQ Group',
-            'footer_mail': 'Contact Developer'
+            'footer_mail': 'Contact Developer',
+                'footer_privacy': 'Privacy Policy'
         },
         'ja': {
             'welcome_title': 'Yuan Line - 光凌世界',
@@ -1475,7 +1480,8 @@
             'sidetext5': ' 多数の問題を修正',
             'footer_text': '颺湍ゲームズ',
             'footer_qq': 'QQグループに参加',
-            'footer_mail': '開発者に連絡'
+            'footer_mail': '開発者に連絡',
+                'footer_privacy': 'プライバシーポリシー'
         }
         };
 
